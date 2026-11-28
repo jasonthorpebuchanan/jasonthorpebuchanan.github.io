@@ -19,12 +19,16 @@ moduleSize: small
       <div class="row mb-3">
         <div class="col-md-9 py-3">
           {%- if item.url contains 'youtube' or item.url contains 'vimeo' -%}
-            <div><iframe class="embed-responsive-item" src="{{ item.url }}" allowfullscreen width="770" height="427"></iframe></div>
+            <div class="embed-responsive embed-responsive-16by9">
+              <iframe class="embed-responsive-item" src="{{ item.url | escape }}"
+                      title="{{ item.title | default: piece.title | escape }}"
+                      loading="lazy" allowfullscreen width="770" height="427"></iframe>
+            </div>
           {%- elsif item.url contains 'soundcloud' -%}
             {%- if item.url contains 'sets' -%}
-              <div>{% include soundcloud_player.html type="playlists" trackID=item.ID %}</div>
+              <div>{% include soundcloud_player.html type="playlists" trackID=item.ID lazyLoad=true playerTitle=piece.title %}</div>
             {%- else -%}
-              <div>{% include soundcloud_player.html type="tracks" trackID=item.ID %}</div>
+              <div>{% include soundcloud_player.html type="tracks" trackID=item.ID lazyLoad=true playerTitle=piece.title %}</div>
             {%- endif -%}
           {%- else -%}
             <a href="#"><img src="{{site.images}}/works-images/switch_misc_1000x500px.jpg" alt=""></a>

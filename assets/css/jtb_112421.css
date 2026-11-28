@@ -3627,6 +3627,10 @@ z-index: auto;
     text-align: center;
 }
 
+.works-item .portfolio-caption {
+    top: 39%;
+}
+
 .portfolio-title {
       letter-spacing: 0.8px;
     line-height: 1.0;
